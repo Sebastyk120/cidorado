@@ -1,0 +1,12 @@
+{
+  "name": "cidorado-presentation",
+  "version": "1.0.0",
+  "description": "Propuesta de Desarrollo Web y ERP para CI Dorado",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve . -l $PORT"
+  },
+  "dependencies": {
+    "serve": "^14.2.1"
+  }
+}

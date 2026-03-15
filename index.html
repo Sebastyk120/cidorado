@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de Desarrollo Web y ERP para CI Dorado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Outfit"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            500: '#334e68',
+                            600: '#243b53',
+                            900: '#0f172a',
+                        },
+                        dorado: {
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
+                        },
+                        accent: {
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
+                        },
+                        dark: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-medium': 'float 6s ease-in-out infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    backgroundImage: {
+                        'grid-pattern': 'linear-gradient(to right, rgba(234, 179, 8, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(234, 179, 8, 0.05) 1px, transparent 1px)',
+                        'radial-gold': 'radial-gradient(ellipse at center, rgba(234, 179, 8, 0.15) 0%, transparent 70%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles */
+        body { 
+            background-color: #fafbfc; 
+            overflow-x: hidden;
+        }
+
+        /* Enhanced grid background */
+        .grid-bg {
+            background-size: 40px 40px;
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(234, 179, 8, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #0f172a 0%, #eab308 50%, #ca8a04 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: shimmer 3s ease infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(234, 179, 8, 0.1);
+        }
+
+        .blob {
+            position: absolute;
+            background: linear-gradient(135deg, #eab308 0%, #0f172a 100%);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            z-index: 0;
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1) rotate(0deg); }
+            33% { transform: translateY(-20px) scale(1.05) rotate(2deg); }
+            66% { transform: translateY(10px) scale(0.98) rotate(-1deg); }
+            100% { transform: translateY(0px) scale(1) rotate(0deg); }
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, rgba(234, 179, 8, 0.4), transparent);
+            transform: translateX(-50%);
+        }
+
+        .cta-pulse {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(234, 179, 8, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+        }
+
+        /* Enhanced glass effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Gradient border effect */
+        .gradient-border {
+            position: relative;
+            background: white;
+            border-radius: 1rem;
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            padding: 2px;
+            background: linear-gradient(135deg, #eab308, #0f172a, #eab308);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        /* Text shadow for dark sections */
+        .text-shadow {
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #eab308, #ca8a04);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #eab308;
+        }
+
+        /* Stagger animation delays */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+    </style>
+</head>
+<body class="text-slate-600 antialiased selection:bg-dorado-400 selection:text-white font-sans bg-slate-50">
+
+    
+    <nav class="glass-nav fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-gradient-to-br from-dorado-400 to-dorado-600 rounded-xl flex items-center justify-center shadow-lg shadow-dorado-500/30">
+                        <span class="text-white font-bold text-lg">CI</span>
+                    </div>
+                    <span class="font-display font-bold text-2xl text-brand-900 tracking-tight">Dorado</span>
+                </div>
+                <div class="hidden md:flex space-x-2 items-center font-medium">
+                    <a href="#enfoque" class="px-4 py-2 rounded-lg text-slate-600 hover:text-dorado-700 hover:bg-dorado-50 transition-all text-sm font-medium">Sistema Interno</a>
+                    <a href="#clientes" class="px-4 py-2 rounded-lg text-slate-600 hover:text-dorado-700 hover:bg-dorado-50 transition-all text-sm font-medium">Portal Clientes</a>
+                    <a href="#tecnologia" class="px-4 py-2 rounded-lg text-slate-600 hover:text-dorado-700 hover:bg-dorado-50 transition-all text-sm font-medium">Tecnología</a>
+                    <a href="#inversion" class="ml-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-brand-900 to-brand-800 text-white hover:from-brand-800 hover:to-brand-700 transition-all shadow-lg shadow-brand-900/20 hover:shadow-dorado-500/20 font-semibold tracking-wide text-sm">
+                        Inversión
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <header class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-white">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 grid-bg bg-grid-pattern"></div>
+        <div class="blob w-[40rem] h-[40rem] top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="blob w-[35rem] h-[35rem] bottom-0 right-0 translate-x-1/3 translate-y-1/4" style="animation-delay: -3s;"></div>
+        
+        <!-- Decorative dots pattern -->
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(circle, #000 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
+                <!-- Text Content -->
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <div data-aos="fade-right" data-aos-duration="1000">
+                        <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-dorado-50 to-dorado-100 text-dorado-800 text-sm font-bold mb-8 border border-dorado-200 shadow-sm uppercase tracking-widest">
+                            <span class="w-2 h-2 rounded-full bg-dorado-500 animate-pulse"></span>
+                            Propuesta de Plataforma Operativa
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-4xl lg:text-6xl xl:text-7xl font-display font-extrabold text-brand-900 mb-8 leading-[1.15]" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="100">
+                        Un sistema a medida para que su equipo rinda al <span class="gradient-text">máximo nivel.</span>
+                    </h1>
+                    
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-10 font-medium" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="200">
+                        Hola equipo. He preparado esta propuesta pensando puramente en la verdadera necesidad de la empresa: la operación. 
+                        El objetivo no es solo tener una página de internet corporativa, sino dotar a sus empleados de una herramienta robusta 
+                        para controlar el ciclo completo, y modernizar la comunicación con sus clientes mediante un portal privado.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">
+                        <a href="#enfoque" class="group px-8 py-4 rounded-xl bg-gradient-to-r from-dorado-500 to-dorado-600 text-brand-900 font-bold text-lg shadow-xl shadow-dorado-500/30 hover:shadow-dorado-500/50 hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                            <span>Ver cómo funciona</span>
+                            <svg class="w-5 h-5 group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                        </a>
+                        <button onclick="openModal()" class="group px-8 py-4 rounded-xl bg-brand-900 text-white font-bold text-lg hover:bg-brand-800 hover:shadow-xl transition-all flex items-center justify-center gap-2 cta-pulse border-2 border-brand-900 hover:border-dorado-400">
+                            <span class="text-dorado-400">⚡</span> 
+                            <span>Informe Técnico</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Image/Visual -->
+                <div class="lg:w-1/2 w-full flex justify-center lg:justify-end" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="relative w-full max-w-md xl:max-w-lg">
+                        <!-- Decorative elements behind image -->
+                        <div class="absolute -inset-6 bg-gradient-to-r from-dorado-300 via-dorado-400 to-brand-500 rounded-[3rem] blur-2xl opacity-20 animate-pulse"></div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-white to-slate-50 rounded-3xl transform rotate-2 scale-105 border border-slate-100 shadow-2xl"></div>
+                        <img src="./ci_dorado.jpg" alt="CI Dorado Institucional" class="relative z-10 w-full h-auto rounded-3xl shadow-2xl border-4 border-white object-cover transform transition-transform hover:-translate-y-2 hover:rotate-1 duration-500">
+                        
+                        <!-- Floating badges -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-5 rounded-2xl shadow-xl flex items-center gap-4 z-20 border border-slate-100 animate-bounce" style="animation-duration: 3s;">
+                            <div class="w-14 h-14 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-full flex items-center justify-center text-white text-2xl shadow-lg">
+                                📊
+                            </div>
+                            <div class="text-left">
+                                <div class="text-xs text-slate-500 font-bold uppercase tracking-wider">Operación</div>
+                                <div class="text-brand-900 font-bold text-base">100% Controlada</div>
+                            </div>
+                        </div>
+
+                        <!-- Second floating badge -->
+                        <div class="absolute -top-4 -right-4 bg-gradient-to-r from-brand-900 to-brand-800 p-4 rounded-2xl shadow-xl z-20 animate-pulse border-2 border-white">
+                            <div class="text-white text-center">
+                                <div class="text-2xl font-bold">1.300€</div>
+                                <div class="text-xs text-dorado-300 uppercase tracking-wider">Precio</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    
+    <section id="enfoque" class="py-24 bg-slate-50 relative z-20 border-t border-slate-100">
+        <!-- Subtle pattern background -->
+        <div class="absolute inset-0 opacity-[0.4]" style="background-image: radial-gradient(circle at 20% 50%, rgba(234, 179, 8, 0.08) 0%, transparent 50%), radial-gradient(circle at 80% 50%, rgba(15, 23, 42, 0.05) 0%, transparent 50%);"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-dorado-100 to-dorado-50 text-dorado-700 text-xs font-bold mb-4 border border-dorado-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-dorado-500"></span>
+                    LA OPERACIÓN ES LO PRIMERO
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-display font-bold text-brand-900 mb-4">El Corazón del Negocio</h2>
+                <p class="mt-4 text-slate-600 max-w-2xl mx-auto text-lg">Basados en infraestructuras logísticas reales, estas son las herramientas internas que usarán los empleados a diario para procesar información a la velocidad de la luz y sin cruces de Excel.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-md card-hover relative overflow-hidden group" data-aos="fade-up" data-aos-delay="0">
+                    <div class="absolute top-0 right-0 w-28 h-28 bg-gradient-to-br from-brand-50 to-brand-100 rounded-bl-full z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="w-14 h-14 bg-gradient-to-br from-brand-100 to-brand-200 rounded-xl flex items-center justify-center text-brand-600 text-2xl mb-6 relative z-10 font-bold shadow-sm">📦</div>
+                    <h3 class="font-display font-bold text-brand-900 text-xl mb-3 relative z-10">Módulo Inventarios</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed relative z-10">Control estricto de referencias de mercancía. Entradas, salidas, traslados y ajustes de bodega. Trazabilidad absoluta de lo que hay físico vs el sistema.</p>
+
+                </div>
+                
+                <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-md card-hover relative overflow-hidden group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="absolute top-0 right-0 w-28 h-28 bg-gradient-to-br from-dorado-50 to-dorado-100 rounded-bl-full z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="w-14 h-14 bg-gradient-to-br from-dorado-100 to-dorado-200 rounded-xl flex items-center justify-center text-dorado-600 text-2xl mb-6 relative z-10 shadow-sm">🚚</div>
+                    <h3 class="font-display font-bold text-brand-900 text-xl mb-3 relative z-10">Módulo Nacionales</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed relative z-10">Gestión de transferencias nacionales de mercancía. Seguimiento detallado de las operaciones de despacho a nivel país para mantener el negocio fluyendo.</p>
+
+                </div>
+                
+                <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-md card-hover relative overflow-hidden group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 right-0 w-28 h-28 bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-bl-full z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="w-14 h-14 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-xl flex items-center justify-center text-emerald-600 text-2xl mb-6 relative z-10 shadow-sm">🤝</div>
+                    <h3 class="font-display font-bold text-brand-900 text-xl mb-3 relative z-10">Módulo Comercial</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed relative z-10">Todo el bloque de ventas: creación de pedidos formales, historiales de ventas y gestión centralizada. Los vendedores tendrán la información servida al alcance.</p>
+
+                </div>
+
+                <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-md card-hover relative overflow-hidden group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="absolute top-0 right-0 w-28 h-28 bg-gradient-to-br from-purple-50 to-purple-100 rounded-bl-full z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-100 to-purple-200 rounded-xl flex items-center justify-center text-purple-600 text-2xl mb-6 relative z-10 shadow-sm">📊</div>
+                    <h3 class="font-display font-bold text-brand-900 text-xl mb-3 relative z-10">Módulo Dashboards</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed relative z-10">Vistas gerenciales puras. Dashboard Comercial, Dashboard Nacionales y proyecciones de ventas al instante para la correcta toma de decisiones.</p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="clientes" class="py-28 bg-gradient-to-br from-brand-900 via-brand-900 to-slate-900 text-white relative overflow-hidden">
+        
+        <!-- Enhanced background effects -->
+        <div class="absolute top-0 right-0 w-[50rem] h-[50rem] bg-gradient-to-br from-dorado-500/30 to-transparent rounded-full blur-[150px] opacity-30 transform translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-[40rem] h-[40rem] bg-gradient-to-tr from-brand-800 to-transparent rounded-full blur-[120px] opacity-40 transform -translate-x-1/3 translate-y-1/3"></div>
+        <!-- Grid pattern overlay -->
+        <div class="absolute inset-0 opacity-[0.02]" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 60px 60px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 text-dorado-400 font-semibold mb-6 border border-white/10 text-sm backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-dorado-400 animate-pulse"></span>
+                        TRANSPARENCIA TOTAL Y SERVICIO
+                    </div>
+                    <h2 class="text-4xl lg:text-5xl font-display font-bold mb-6 leading-tight">Portal Privado para <span class="text-dorado-400">Clientes</span></h2>
+                    <p class="text-slate-300 text-lg leading-relaxed mb-10">
+                        Se acabó enviar estados de cuenta sueltos en PDF a petición. Dándole a sus clientes un inicio de sesión dentro de la web corporativa, ellos mismos pueden tener absoluta autonomía para revisar cómo va su relación con la empresa.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all group">
+                            <div class="mt-1 w-10 h-10 rounded-full bg-gradient-to-br from-dorado-400 to-dorado-600 text-brand-900 flex items-center justify-center shrink-0 font-bold shadow-lg">✓</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-white mb-1">Descarga de Informes</h4>
+                                <p class="text-slate-400 text-sm">El cliente entra a la web y puede descargar certificados o balances generados exclusivamente para él, 24/7 y sin esperas.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all group">
+                            <div class="mt-1 w-10 h-10 rounded-full bg-gradient-to-br from-dorado-400 to-dorado-600 text-brand-900 flex items-center justify-center shrink-0 font-bold shadow-lg">✓</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-white mb-1">Visualización de Pedidos</h4>
+                                <p class="text-slate-400 text-sm">Pueden revisar los pedidos que han consolidado con su empresa en el tiempo. Orden comercial que proyecta seriedad.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all group">
+                            <div class="mt-1 w-10 h-10 rounded-full bg-gradient-to-br from-dorado-400 to-dorado-600 text-brand-900 flex items-center justify-center shrink-0 font-bold shadow-lg">✓</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-white mb-1">Estado de Cartera</h4>
+                                <p class="text-slate-400 text-sm">Transparencia contable total. El cliente sabe exactamente cuál es su estado de cartera actual, sin triangulaciones.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="lg:w-1/2 w-full" data-aos="fade-left">
+                    <div class="bg-gradient-to-br from-brand-800 to-brand-900 rounded-2xl p-1 border border-white/10 shadow-2xl relative">
+                        <!-- Mockup de interfaz de cliente simple -->
+                        <div class="bg-brand-900 rounded-xl p-6">
+                            <div class="flex items-center gap-2 mb-6 border-b border-brand-700 pb-4">
+                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+                                <div class="ml-4 text-xs font-mono text-brand-400">plataforma.cidorado.com/iniciar-sesion</div>
+                            </div>
+                            
+                            <div class="space-y-5">
+                                <div class="flex justify-between items-end mb-8">
+                                    <div>
+                                        <h4 class="text-xl font-bold text-white">Bienvenido, Cliente Distribuidor</h4>
+                                        <p class="text-sm text-brand-300">NIT: 900.XXX.XXX-X</p>
+                                    </div>
+                                    <div class="px-4 py-1.5 bg-brand-950 border border-brand-700 text-dorado-400 rounded-lg text-sm font-bold flex items-center gap-2">
+                                        <span>Cerrar Sesión</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-r from-brand-950 to-brand-900 rounded-xl p-5 border border-brand-700 flex justify-between items-center">
+                                    <div>
+                                        <div class="text-xs text-slate-400 uppercase tracking-widest mb-1">Estado de Cartera Consolidado</div>
+                                        <div class="text-3xl font-bold text-white">$ 12.450.000 COP</div>
+                                    </div>
+                                    <button class="p-3 bg-brand-800 rounded-lg text-brand-300 hover:text-white hover:bg-brand-700 transition-all">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                    </button>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-4 mt-2">
+                                    <div class="bg-brand-950 rounded-xl p-5 border border-brand-700 hover:border-dorado-500 hover:shadow-lg hover:shadow-dorado-500/10 transition-all cursor-pointer group">
+                                        <div class="text-3xl mb-3 group-hover:-translate-y-1 transition-transform">📉</div>
+                                        <div class="text-sm font-bold text-white mb-1">Descargar Reportes</div>
+                                        <div class="text-xs text-brand-400">Formatos PDF / Excel</div>
+                                    </div>
+                                    <div class="bg-brand-950 rounded-xl p-5 border border-brand-700 hover:border-dorado-500 hover:shadow-lg hover:shadow-dorado-500/10 transition-all cursor-pointer group">
+                                        <div class="text-3xl mb-3 group-hover:-translate-y-1 transition-transform">📋</div>
+                                        <div class="text-sm font-bold text-white mb-1">Histórico de Pedidos</div>
+                                        <div class="text-xs text-brand-400">Ver todos mis consumos</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="tecnologia" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-brand-600 font-bold tracking-widest uppercase text-sm mb-3">Estabilidad y Rendimiento</h2>
+                <h3 class="text-4xl font-display font-bold text-brand-900">Tecnología de Talla Mundial</h3>
+                <p class="mt-4 text-slate-600 max-w-2xl mx-auto">Usamos herramientas corporativas reconocidas y probadas, asegurando que el sistema sea estable, seguro y muy económico de mantener en el tiempo.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="border border-slate-200 rounded-2xl p-8 hover:border-brand-300 transition-colors bg-white shadow-sm" data-aos="fade-up" data-aos-delay="0">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-[#0c4b33]/10 text-[#0c4b33] rounded-xl flex items-center justify-center font-bold text-xl">🐍</div>
+                        <span class="text-xs font-bold px-3 py-1 bg-slate-100 rounded-full text-slate-600">BACKEND ERP</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Django (Python)</h4>
+                    <p class="text-slate-600 text-sm">El muro de seguridad y la lógica del negocio operativa. Es el responsable de validar usuarios internos, procesar inventarios exactos y resguardar la matriz de datos de la empresa.</p>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl p-8 hover:border-brand-300 transition-colors bg-white shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-black rounded-xl flex items-center justify-center font-bold text-xl text-white">N</div>
+                        <span class="text-xs font-bold px-3 py-1 bg-slate-100 rounded-full text-slate-600">FRONTEND WEB</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Next.js</h4>
+                    <p class="text-slate-600 text-sm">Se utilizará para la página promocional pública y el inicio de sesión del portal de los clientes. Carga instantánea y total optimización para que CI Dorado domine en búsquedas de Google (SEO).</p>
+                </div>
+                
+                <div class="border border-slate-200 rounded-2xl p-8 hover:border-brand-300 transition-colors bg-white shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center font-bold text-xl">☁️</div>
+                        <span class="text-xs font-bold px-3 py-1 bg-slate-100 rounded-full text-slate-600">INFRAESTRUCTURA</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Costes Mínimos (~10 USD/mes)</h4>
+                    <p class="text-slate-600 text-sm">Al escribir software altamente estructurado, no se requiere contratar mega-servidores. El mantenimiento de hospedar todo esto en la nube será de solo 10 dólares mensuales. Sin sobrecostos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="inversion" class="py-24 bg-slate-50 relative overflow-hidden border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-accent-100 text-accent-800 text-xs font-bold mb-4 border border-accent-200">
+                    ÚNICO PAGO POR DESARROLLO
+                </span>
+                <h3 class="text-4xl font-display font-bold text-brand-900">Inversión del Proyecto</h3>
+                <p class="mt-4 text-slate-600 max-w-2xl mx-auto">Una cifra cerrada, un software que es propiedad de la empresa y sin mensualidades abusivas. Desarrollo a la medida.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200 flex flex-col md:flex-row" data-aos="zoom-in">
+                    
+                    
+                    <div class="md:w-3/5 p-8 lg:p-12">
+                        <h4 class="text-2xl font-bold text-brand-900 mb-6">¿Qué incluye la implementación?</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <span class="text-accent-500 font-bold mt-0.5">✓</span>
+                                <p class="text-slate-600"><strong class="text-slate-800">ERP Completo Django:</strong> Módulos de Inventario (referencias largas), Nacionales y Comercial a la medida de los operarios.</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-accent-500 font-bold mt-0.5">✓</span>
+                                <p class="text-slate-600"><strong class="text-slate-800">Dashboards Gerenciales:</strong> Tableros de datos analíticos para controlar toda la operación colombiana en tiempo real.</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-accent-500 font-bold mt-0.5">✓</span>
+                                <p class="text-slate-600"><strong class="text-slate-800">Sitio Web & Portal Clientes:</strong> La cara bonita pública de CI Dorado y el área de descarga de informes y pedidos de los clientes.</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-accent-500 font-bold mt-0.5">✓</span>
+                                <p class="text-slate-600"><strong class="text-slate-800">Puesta a punto final:</strong> Instalación en nube, configuración y entrega lista para que su equipo arranque.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="md:w-2/5 bg-brand-900 p-8 lg:p-12 flex flex-col justify-center items-center text-center text-white relative">
+                        <!-- Decorative glow -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-800 to-brand-900 z-0"></div>
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-accent-500/20 blur-2xl rounded-full"></div>
+                        
+                        <div class="relative z-10 w-full">
+                            <p class="text-brand-300 uppercase tracking-widest text-xs font-bold mb-2">VALOR TOTAL ACORDADO</p>
+                            <div class="flex justify-center items-start gap-1">
+                                <span class="text-5xl lg:text-6xl font-extrabold text-white tracking-tight">1.300</span>
+                                <span class="text-2xl font-medium text-accent-400 mt-2">EUR</span>
+                            </div>
+                            <div class="mt-2 text-sm text-brand-300 line-through">Precio Regular: 2.100 EUR</div>
+                            
+                            <hr class="border-brand-700 w-full my-6">
+                            
+                            <button onclick="openModal()" class="w-full py-4 rounded-xl bg-accent-500 text-brand-900 font-bold text-base hover:bg-accent-400 hover:shadow-lg transition-all shadow-accent-500/20">
+                                Leer Detalle Técnico y Oferta
+                            </button>
+                            <div class="text-xs text-brand-400 mt-4 text-center">
+                                Pago fraccionado durante el avance del proyecto.
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="bg-dark-950 pt-20 pb-10 border-t-4 border-accent-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-2">
+                    <div class="mb-6">
+                       <span class="font-display font-bold text-3xl text-white tracking-tight">CI<span class="text-accent-500">Dorado</span></span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Acompañamiento Tecnológico de Nivel</h3>
+                    <p class="text-slate-300 max-w-md">Desarrollo de software a la medida, adaptado a la forma real en la que operan sus empleados. Herramientas contundentes sin lenguaje informático difícil de entender.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Desarrollador</h4>
+                    <ul class="space-y-3">
+                        <li class="font-bold text-accent-400">Sebastian Melo Garcia</li>
+                        <li class="text-slate-300 text-sm">Senior Full Stack Developer</li>
+                        <li class="text-slate-300 text-sm">Creación de Sistemas ERP / Industriales.</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Contacto Directo</h4>
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="mailto:sebastyk120@gmail.com" class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm">
+                                <svg class="w-5 h-5 text-accent-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                sebastyk120@gmail.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/34603693026" target="_blank" class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm">
+                                <svg class="w-5 h-5 text-accent-500" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                                WhatsApp (+34 603 693 026)
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-brand-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-slate-500">&copy; 2026 Propuesta Comercial para CI Dorado. Confeccionada a la medida en Bogotá.</p>
+                <div class="text-xs text-slate-500 font-mono">DOCUMENTO PARA REVISIÓN GERENCIAL</div>
+            </div>
+        </div>
+    </footer>
+
+    
+    <div id="reportModal" class="fixed inset-0 z-[100] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        
+        <div class="absolute inset-0 bg-brand-950/80 backdrop-blur-md transition-opacity opacity-0 duration-300" id="modalBackdrop"></div>
+
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-4xl opacity-0 translate-y-8 sm:translate-y-0 sm:scale-95 duration-300" id="modalPanel">
+                    
+                    
+                    <div class="bg-brand-900 px-6 py-5 flex justify-between items-center sticky top-0 z-20 border-b-4 border-accent-500">
+                        <div class="flex items-center gap-4">
+                            <div class="text-3xl">🗂️</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white tracking-wide" id="modal-title">Propuesta Técnica & Comercial</h3>
+                                <p class="text-sm text-brand-300">Desarrollo ERP para CI Dorado</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="closeModal()" class="rounded-full p-2 text-brand-300 hover:text-white hover:bg-brand-800 focus:outline-none transition-colors">
+                            <span class="sr-only">Cerrar</span>
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+
+                    
+                    <div class="px-6 py-8 sm:p-10 max-h-[70vh] overflow-y-auto prose prose-slate max-w-none text-slate-700">
+                        
+                        <div class="bg-accent-50 rounded-xl p-6 border border-accent-200 mb-8 flex gap-4 items-start">
+                            <div class="text-3xl mt-1">👋</div>
+                            <div>
+                                <p class="text-brand-900 font-bold text-lg mb-1 leading-tight mt-0">¡Hola equipo y gerencia de CI Dorado!</p>
+                                <p class="text-slate-600 m-0 leading-relaxed">
+                                    Revisando las necesidades del negocio, el propósito de la herramienta es contundente: lograr que la operación interna fluya de forma impecable. Un sistema estructurado para manejar <strong>inventarios pesados, envíos masivos y transacciones comerciales</strong>, dándole estabilidad total a la empresa.
+                                </p>
+                            </div>
+                        </div>
+
+                        <h3 class="text-brand-900 font-bold text-2xl border-b border-slate-200 pb-2 mb-4">1. Basados en Proyectos Reales</h3>
+                        <p>Las plataformas de operación logística (con módulos de Inventario, Comercial, y Operación Nacional) requieren un grado de interconexión perfecto, lo mismo que se ejecuta en industrias pesadas y distribuidoras. El corazón de este proyecto no es una web, es el sistema administrativo (en Django) que sus equipos gestionarán día a día para evitar fugas de stock y optimizar la facturación.</p>
+                        <ul class="list-disc pl-5">
+                            <li><strong>Tableros Gerenciales (Dashboards):</strong> Control rápido. Para que en cualquier minuto del día, ustedes puedan ver los históricos consolidados y la proyección sin llamar al asesor.</li>
+                            <li><strong>Comercial y Pedidos:</strong> Integración estricta para que lo que ingresa y sale a nivel nacional concuerde siempre con su caja.</li>
+                        </ul>
+
+                        <h3 class="text-brand-900 font-bold text-2xl border-b border-slate-200 pb-2 mt-10 mb-4">2. El Portal para sus Clientes</h3>
+                        <p>Sumado a una página corporativa impecable para la marca, implementaremos un área de descargas segura ("Portal de Cliente VIP"). Su objetivo no es que el cliente se ponga a añadir "artículos a un carrito" ni a cambiar datos vivos. Se utiliza para generar transparencia financiera.</p>
+                        <p><strong>El usuario y distribuidor</strong> puede ingresar de manera autónoma con sus credenciales provistas por CI Dorado y revisar en qué estado se encuentran sus pedidos, y lo más importante, su estado de cartera y cartera vencida. Esto elimina cientos de peticiones de extractos en soporte o llamadas hacia cartera.</p>
+
+                        <h3 class="text-brand-900 font-bold text-2xl border-b border-slate-200 pb-2 mt-10 mb-4">3. Infraestructura a Mínimo Costo Constante</h3>
+                        <p>La preocupación de toda empresa que manda a desarrollar a la medida es "cuánto habrá que pagar en servidores mensuales después?". Mi modelo es muy distinto. Con Postgres DB y Linux sobre un proveedor estable de la nube moderna, el costo final será apenas de <strong>$10 USD / mes o menos</strong> para mantener el ERP completo funcionando veloz a nivel nacional sin sobrecargas ficticias.</p>
+
+                        <h3 class="text-brand-900 font-bold text-2xl border-b border-slate-200 pb-2 mt-10 mb-4">4. Desglose y Compromiso</h3>
+                        <p>Este valor ha sido estudiado basándome en los módulos reales a implementar (Comercial, Nacionales, Inventarios, Dashboards y Portal web) dándoles garantía de una matriz de datos fuerte.</p>
+                        
+                        <div class="bg-brand-50 rounded-xl p-6 border border-brand-200 mt-4">
+                            <ul class="list-none space-y-3 m-0 p-0 text-slate-700">
+                                <li class="flex justify-between items-center border-b border-brand-200 pb-2">
+                                    <span class="font-medium">✅ Backend ERP: Inventarios, Nacionales y Comercial</span>
+                                    <span class="text-slate-500 font-semibold">160 hrs</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b border-brand-200 pb-2">
+                                    <span class="font-medium">✅ Frontend: Página y Portal Consultivo del Cliente</span>
+                                    <span class="text-slate-500 font-semibold">180 hrs</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b border-brand-200 pb-2">
+                                    <span class="font-medium">✅ Dashboards Gerenciales & Puesta en la Nube</span>
+                                    <span class="text-slate-500 font-semibold">60 hrs</span>
+                                </li>
+                                <li class="flex justify-between items-center pt-2 text-lg">
+                                    <strong class="text-brand-900">Valor Proyecto Normal</strong>
+                                    <span class="font-bold text-slate-400 line-through">2.100 €</span>
+                                </li>
+                                <li class="flex justify-between items-center">
+                                    <strong class="text-brand-900">PRECIO ESPECIAL OFERTADO</strong>
+                                    <span class="font-bold text-brand-900 text-2xl">1.300 €</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <p class="mt-6 text-sm text-slate-500 italic text-center">
+                            Se definirá un grupo de hitos estructurados para ir liberando pagos contra entrega parcial. Toda implementación viene con soporte para garantizar la salida en vivo correcta del equipo de la empresa.
+                        </p>
+                    </div>
+
+                    
+                    <div class="bg-slate-50 px-6 py-4 sm:flex sm:flex-row-reverse rounded-b-2xl border-t border-slate-200">
+                        <button type="button" onclick="closeModal()" class="inline-flex w-full justify-center rounded-xl bg-brand-900 px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-brand-800 sm:ml-3 sm:w-auto transition-colors">He leído el informe consolidado</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        const modal = document.getElementById('reportModal');
+        const backdrop = document.getElementById('modalBackdrop');
+        const panel = document.getElementById('modalPanel');
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            
+            void modal.offsetWidth;
+            
+            backdrop.classList.remove('opacity-0');
+            panel.classList.remove('opacity-0', 'translate-y-8', 'sm:translate-y-0', 'sm:scale-95');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            backdrop.classList.add('opacity-0');
+            panel.classList.add('opacity-0', 'translate-y-8', 'sm:translate-y-0', 'sm:scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape" && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 900,
+            easing: 'ease-out-cubic',
+        });
+    </script>
+</body>
+</html>
+
